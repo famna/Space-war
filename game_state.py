@@ -1,21 +1,26 @@
 import threading
 
-WIDTH = 40
-HEIGHT = 20
+# --- Параметри ігрового поля ---
+WIDTH = 40   # ширина арени (кількість символів по горизонталі)
+HEIGHT = 20  # висота арени (кількість рядків по вертикалі)
 
-player_x = WIDTH // 2
+# --- Початкове положення гравця ---
+player_x = WIDTH // 2   # гравець з’являється посередині нижнього рядка
 
-bullets = []
-enemies = []
+# --- Списки для збереження об’єктів гри ---
+bullets = []   # координати всіх активних куль
+enemies = []   # координати всіх ворогів
 
-# Синхронізація
-screen_lock = threading.Lock()
-bullet_semaphore = threading.Semaphore(3)  # максимум 3 кулі одночасно
-enemy_semaphore = threading.Semaphore(5)   # максимум 5 ворогів одночасно
+# --- Синхронізація потоків ---
+screen_lock = threading.Lock()        # блокування для малювання (щоб потоки не малювали одночасно)
+bullet_semaphore = threading.Semaphore(3)  # максимум 3 кулі одночасно на полі
+enemy_semaphore = threading.Semaphore(5)   # максимум 5 ворогів одночасно на полі
 
-game_started = threading.Event()
-game_over_event = threading.Event()
+# --- Події (Events) ---
+game_started = threading.Event()   # встановлюється, коли гравець зробив перший рух
+game_over_event = threading.Event()  # встановлюється, коли гра закінчилась
 
-score = {"value": 0}
-misses = {"value": 0}
-MAX_MISSES = 30
+# --- Лічильники ---
+score = {"value": 0}   # рахунок (скільки ворогів знищено)
+misses = {"value": 0}  # кількість ворогів, які дійшли донизу
+MAX_MISSES = 30        # межа поразки (якщо більше 30 ворогів пройшли — Game Over)
